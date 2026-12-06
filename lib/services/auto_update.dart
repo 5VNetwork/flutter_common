@@ -76,12 +76,16 @@ class AutoUpdateService extends ChangeNotifier {
     return _pref.getString('skipVersion');
   }
 
+  void setSkipVersion(String version) {
+    _pref.setString('skipVersion', version);
+  }
+
   void setSkipCurrentVersion() async {
     final localInstaller = _localInstaller;
     if (localInstaller == null) {
       return;
     }
-    _pref.setString('skipVersion', localInstaller.version);
+    setSkipVersion(localInstaller.version);
     await _deleteLocalInstaller();
   }
 
